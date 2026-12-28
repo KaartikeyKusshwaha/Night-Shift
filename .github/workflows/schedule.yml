@@ -1,0 +1,17 @@
+name: schedule
+# 6 am, noon, 6 pm and midnight in India. GitHub can start these late.
+on:
+  schedule: [{ cron: '30 0,6,12,18 * * *' }]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  tick:
+    if: vars.APP_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Wake the app and run the crew
+        env: { APP_URL: '${{ vars.APP_URL }}', TICK_SECRET: '${{ secrets.TICK_SECRET }}' }
+        run: |
+          curl --fail --silent --show-error --max-time 120 --retry 4 --retry-delay 20 --retry-all-errors "$APP_URL/api/health"
+          curl --fail --silent --show-error --max-time 180 -X POST -H "x-night-shift: $TICK_SECRET" "$APP_URL/api/tick"

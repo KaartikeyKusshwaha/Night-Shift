@@ -1,0 +1,51 @@
+# Two free services. The database is on Neon, because Render's free database expires after 30 days.
+services:
+  - type: web
+    name: night-shift
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: DATABASE_URL, sync: false }
+      - { key: GEMINI_API_KEY, sync: false }
+      - { key: GROQ_API_KEY, sync: false }
+      - { key: OFFICE_PASSWORD, sync: false }
+      - { key: ALLOWED_EMAILS, sync: false }
+      - { key: N8N_URL, sync: false }
+      - { key: SESSION_SECRET, generateValue: true }
+      - { key: N8N_SECRET, generateValue: true }
+      - { key: TICK_SECRET, generateValue: true }
+
+  - type: web
+    name: night-shift-n8n
+    runtime: image
+    image: { url: docker.io/n8nio/n8n:3.7.6 }
+    plan: free
+    region: singapore
+    healthCheckPath: /healthz
+    envVars:
+      - { key: PORT, value: "5678" }
+      - { key: N8N_PORT, value: "5678" }
+      - { key: N8N_PROTOCOL, value: https }
+      - { key: N8N_PROXY_HOPS, value: "1" }
+      - { key: WEBHOOK_URL, sync: false }
+      - { key: N8N_ENCRYPTION_KEY, generateValue: true }
+      - { key: DB_TYPE, value: postgresdb }
+      - { key: DB_POSTGRESDB_HOST, sync: false }
+      - { key: DB_POSTGRESDB_DATABASE, value: n8n }
+      - { key: DB_POSTGRESDB_USER, sync: false }
+      - { key: DB_POSTGRESDB_PASSWORD, sync: false }
+      - { key: DB_POSTGRESDB_SSL_ENABLED, value: "true" }
+      - { key: DB_POSTGRESDB_POOL_SIZE, value: "2" }
+      # Keeps n8n inside 512 MB.
+      - { key: NODE_OPTIONS, value: --max-old-space-size=380 }
+      - { key: EXECUTIONS_DATA_PRUNE, value: "true" }
+      - { key: EXECUTIONS_DATA_MAX_AGE, value: "72" }
+      - { key: EXECUTIONS_DATA_SAVE_ON_SUCCESS, value: none }
+      - { key: N8N_DIAGNOSTICS_ENABLED, value: "false" }
+      - { key: N8N_TEMPLATES_ENABLED, value: "false" }
+      - { key: GENERIC_TIMEZONE, value: Asia/Kolkata }
