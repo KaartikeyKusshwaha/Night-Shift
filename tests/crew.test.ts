@@ -5,7 +5,7 @@ import { step, type Enquiry } from '../src/crew/run.ts';
 import { localPostgres, type Db } from '../src/db.ts';
 import { deliver, enqueue, n8nSender } from '../src/outbox.ts';
 import { answer, approve, customerView, decide, decideFollowUp, draftFollowUps, officeView, reject, submit, summary } from '../src/service.ts';
-import { config, fakeAi, goodCrew, TestClock, work } from './helpers.ts';
+import { config, fakeAi, goodCrew, TestClock, threeKeys, work } from './helpers.ts';
 
 const db: Db = await localPostgres();
 let clock: TestClock, visitor = 0;
@@ -81,6 +81,13 @@ test('if Gemini is down, Groq does the work', async () => {
   const { tools, calls } = fakeAi(db, clock, (c, n) => c.provider === 'gemini' ? 503 : goodCrew(c, n)), { id } = await send();
   await work(db, tools, clock);
   assert.equal((await row(id)).status, 'ready'); assert.ok(calls.some(c => c.provider === 'groq' && c.worker === 'reception'));
+});
+test('with Cloudflare connected, it checks quotes and steps in for Gemini before Groq does', async () => {
+  const { tools, calls } = fakeAi(db, clock, (c, n) => c.provider === 'gemini' && c.worker === 'estimator' ? 503 : goodCrew(c, n), threeKeys); await send();
+  await work(db, tools, clock);
+  assert.deepEqual(calls.map(c => [c.worker, c.provider]), [['reception', 'gemini'], ['estimator', 'gemini'], ['estimator', 'cloudflare'], ['critic', 'cloudflare']]);
+  const [used] = await db.query<{ count: string }>(`SELECT count FROM limits WHERE key LIKE 'cloudflare:tokens:%'`);
+  assert.ok(Number(used!.count) >= 120 && Number(used!.count) <= 122, 'the real cost is counted, not the booking');
 });
 test('if both are down, the task waits and then finishes', async () => {
   let down = true;

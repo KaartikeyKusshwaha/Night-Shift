@@ -22,7 +22,7 @@ The enquiry may be in English, Hindi or Hinglish. Write summary, wants and quest
 - question: ask one short question only if a price cannot be worked out without the answer, such as a website with no page count or a shop with no product count. Ask for everything missing at once. Otherwise null. Never ask about budget, colours, content or contact details.`;
 
 export async function reception(job: Job, tools: Tools): Promise<Result> {
-  const { value } = await tools.ai.ask({ system, input: JSON.stringify({ today: job.createdAt.toISOString().slice(0, 10), ...customerWords(job) }), schema: answer, prefer: 'gemini', lane: tools.lane });
+  const { value } = await tools.ai.ask({ system, input: JSON.stringify({ today: job.createdAt.toISOString().slice(0, 10), ...customerWords(job) }), schema: answer, role: 'maker', lane: tools.lane });
   const { question, isEnquiry, ...facts } = value;
   const state = { ...job.state, question: undefined, brief: { ...facts, summary: short(facts.summary, 240), wants: facts.wants.map(w => short(w, 120)) } };
   if (!isEnquiry) return { stage: 'done', status: 'ready', state: { ...state, flags: ['This does not look like an enquiry for the studio.'] }, said: [{ kind: 'problem', text: 'This does not look like an enquiry. Passed to the owner.' }] };

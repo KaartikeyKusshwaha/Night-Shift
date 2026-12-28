@@ -17,7 +17,7 @@ export async function researcher(job: Job, tools: Tools): Promise<Result> {
     const note = e instanceof SiteUnreadable ? e.message : 'The website could not be read.';
     return { stage: 'estimator', status: 'queued', state: { ...job.state, site: { read: false, note, facts: [] } }, said: [{ kind: 'skip', text: note + ' Carrying on without it.' }] };
   }
-  const { value } = await tools.ai.ask({ system, input: JSON.stringify({ wants: job.state.brief?.wants, website: text }), schema: answer, prefer: 'gemini', lane: tools.lane });
+  const { value } = await tools.ai.ask({ system, input: JSON.stringify({ wants: job.state.brief?.wants, website: text }), schema: answer, role: 'maker', lane: tools.lane });
   // A fact counts only if its quote really is on the page.
   const page = plain(text);
   const facts = value.facts.filter(f => plain(f.quote).length > 3 && page.includes(plain(f.quote))).slice(0, 4).map(f => ({ fact: short(f.fact, 200), quote: short(f.quote, 160) }));

@@ -13,10 +13,10 @@ A crew of AI workers that turns a customer's enquiry into a checked quote. A per
 | Reception | Turns the enquiry into facts. Asks the customer if something essential is missing | Gemini 3.1 Flash-Lite |
 | Researcher | Reads the customer's website. A fact is kept only if its quote is really on the page | Gemini 3.1 Flash-Lite |
 | Estimator | Picks items and quantities from the price list | Gemini 3.1 Flash-Lite |
-| Critic | Compares the quote with the customer's words and sends mistakes back, at most twice | GPT-OSS 120B on Groq |
+| Critic | Compares the quote with the customer's words and sends mistakes back, at most twice | GPT-OSS 120B on Cloudflare |
 | Follow-up | Drafts one nudge after 3 quiet days | Gemini 3.1 Flash-Lite |
 
-Each service is the other's backup.
+If a service fails or its budget is used up, the next one steps in: Gemini, then Cloudflare, then Groq. The Critic starts with Cloudflare. All three run on free plans.
 
 ## Decisions worth knowing
 

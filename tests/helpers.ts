@@ -5,6 +5,7 @@ import type { Db } from '../src/db.ts';
 
 export const config = { perDay: 40, allowedEmails: ['owner@example.com'], origin: 'https://night.example' };
 export const settings = settingsFromEnv({ GEMINI_API_KEY: 'g', GROQ_API_KEY: 'q' });
+export const threeKeys = settingsFromEnv({ GEMINI_API_KEY: 'g', GROQ_API_KEY: 'q', CLOUDFLARE_API_TOKEN: 'c', CLOUDFLARE_ACCOUNT_ID: 'a' });
 export class TestClock { at: number; constructor(iso = '2026-12-29T10:00:00Z') { this.at = Date.parse(iso); } now = () => new Date(this.at); add(ms: number) { this.at += ms; } }
 
 export type Call = { provider: Provider; worker: string; at: number; input: Record<string, unknown> };
@@ -21,15 +22,15 @@ export const goodCrew: Script = ({ worker }) => ({
 export function fakeAi(db: Db, clock: TestClock, script: Script = goodCrew, use = settings) {
   const calls: Call[] = [];
   const send = (async (url: string, init: RequestInit) => {
-    const provider = String(url).includes('groq') ? 'groq' as const : 'gemini' as const, body = JSON.parse(String(init.body));
-    const system: string = provider === 'groq' ? body.messages[0].content : body.systemInstruction.parts[0].text;
+    const provider = String(url).includes('groq') ? 'groq' as const : String(url).includes('cloudflare') ? 'cloudflare' as const : 'gemini' as const, chat = provider !== 'gemini', body = JSON.parse(String(init.body));
+    const system: string = chat ? body.messages[0].content : body.systemInstruction.parts[0].text;
     const worker = /receptionist/.test(system) ? 'reception' : /researcher/.test(system) ? 'researcher' : /estimator/.test(system) ? 'estimator' : /check quotes/.test(system) ? 'critic' : 'followup';
-    const call = { provider, worker, at: clock.at, input: JSON.parse(provider === 'groq' ? body.messages[1].content : body.contents[0].parts[0].text) };
+    const call = { provider, worker, at: clock.at, input: JSON.parse(chat ? body.messages[1].content : body.contents[0].parts[0].text) };
     calls.push(call);
     const reply = script(call, calls.filter(c => c.worker === worker).length);
     if (typeof reply === 'number') return new Response('{}', { status: reply, headers: reply === 429 ? { 'retry-after': '30' } : {} });
     const text = typeof reply === 'string' ? reply : JSON.stringify(reply);
-    return Response.json(provider === 'groq' ? { choices: [{ message: { content: text } }] } : { candidates: [{ content: { parts: [{ text }] } }] });
+    return Response.json(chat ? { choices: [{ message: { content: text } }], usage: { neurons: 60 } } : { candidates: [{ content: { parts: [{ text }] } }] });
   }) as typeof fetch;
   const tools: Tools = { ai: createAi(db, use, clock.now, send), readSite: async () => 'Welcome. We bake fresh bread every morning in Lucknow.' };
   return { tools, calls };

@@ -20,7 +20,7 @@ export async function review(job: Job, tools: Tools): Promise<string[]> {
   const proven = codeChecks(picks, brief ?? { pages: null, products: null, deadlineDays: null });
   if (proven.length) return proven;
   const quote = picks.map(p => ({ id: p.id, item: itemById.get(p.id)?.name, quantity: p.quantity }));
-  const { value } = await tools.ai.ask({ system, input: JSON.stringify({ ...customerWords(job), quote, notCovered }), schema: answer, prefer: 'groq', lane: tools.lane, maxAnswer: 350 });
+  const { value } = await tools.ai.ask({ system, input: JSON.stringify({ ...customerWords(job), quote, notCovered }), schema: answer, role: 'checker', lane: tools.lane, maxAnswer: 350 });
   return value.problems.filter(p => p.trim()).slice(0, 3).map(p => short(p.trim(), 240));
 }
 

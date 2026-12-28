@@ -29,6 +29,6 @@ export function EnquiryForm() {
     <p className="hint" id="email-note">You can follow everything on the next page. This demo emails approved test addresses only.</p>
     {error && <p className="error" role="alert">{error}</p>}
     <button className="main" disabled={busy}>{busy ? 'Sending…' : 'Send enquiry'}</button>
-    <p className="hint" id="privacy">Your enquiry is read by free AI services from Google and Groq, and Google may use it to improve its products. Leave out private details.</p>
+    <p className="hint" id="privacy">Your enquiry is read by free AI services from Google, Cloudflare and Groq, and Google may use it to improve its products. Leave out private details.</p>
   </form>;
 }

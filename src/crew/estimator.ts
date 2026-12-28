@@ -21,7 +21,7 @@ Rules:
 export async function estimator(job: Job, tools: Tools): Promise<Result> {
   const { state } = job;
   const input = { ...customerWords(job), facts: state.brief, website: state.site?.facts.map(f => f.fact), previousItems: state.problems.length ? state.picks : undefined, problemsToFix: state.problems };
-  const { value } = await tools.ai.ask({ system, input: JSON.stringify(input), schema: answer, prefer: 'gemini', lane: tools.lane });
+  const { value } = await tools.ai.ask({ system, input: JSON.stringify(input), schema: answer, role: 'maker', lane: tools.lane });
   const picks = value.items, notCovered = value.notCovered.map(n => short(n, 160)).slice(0, 8);
   const next = { ...state, picks, notCovered, firstPicks: state.firstPicks ?? picks, quote: undefined };
   if (!picks.length) return { stage: 'done', status: 'ready', state: { ...next, flags: [...state.flags, 'Nothing on the price list matches this enquiry.'] }, said: [{ kind: 'problem', text: 'Nothing on the price list matches. Passed to the owner.' }] };
