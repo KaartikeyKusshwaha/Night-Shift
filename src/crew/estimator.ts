@@ -15,6 +15,7 @@ Rules:
 - A shop is one shop_base, which includes 20 products and every shop page, plus one shop_products for each further 10 products, rounded up.
 - hindi_page and writing_page are counted per page. If they want them for the whole site, use the number of pages.
 - Use each id once. Give the quantity, never a price or a discount.
+- If some of their requests are on the price list and others are not, still quote the ones that are.
 - notCovered: things they asked for that no item covers, in a few words each. Do not list discounts, deadlines or questions.
 - If problemsToFix is not empty, correct those problems in your new answer.`;
 
@@ -24,7 +25,7 @@ export async function estimator(job: Job, tools: Tools): Promise<Result> {
   const { value } = await tools.ai.ask({ system, input: JSON.stringify(input), schema: answer, role: 'maker', lane: tools.lane });
   const picks = value.items, notCovered = value.notCovered.map(n => short(n, 160)).slice(0, 8);
   const next = { ...state, picks, notCovered, firstPicks: state.firstPicks ?? picks, quote: undefined };
-  if (!picks.length) return { stage: 'done', status: 'ready', state: { ...next, flags: [...state.flags, 'Nothing on the price list matches this enquiry.'] }, said: [{ kind: 'problem', text: 'Nothing on the price list matches. Passed to the owner.' }] };
+  if (!picks.length) return { stage: 'critic', status: 'queued', state: next, said: [{ kind: 'done', text: 'Nothing on the price list seems to match. Asking the Critic to check.' }] };
   let text = 'Chose the items, but they break a price list rule.';
   try {
     const quote = buildQuote(picks, { deadlineDays: state.brief?.deadlineDays ?? null });

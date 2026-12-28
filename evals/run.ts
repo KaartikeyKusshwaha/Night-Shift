@@ -30,17 +30,17 @@ const save = () => writeFileSync(FILE, JSON.stringify(results, null, 1));
 const job = (c: Case, state: State): Job => ({ message: c.message, website: null, createdAt: new Date('2026-12-28T09:00:00Z'), state });
 
 async function runCase(c: Case): Promise<CaseResult> {
-  let state = newState(), result: Result = await reception(job(c, state), tools), asked = false;
+  let state = newState(), question: string | undefined, result: Result = await reception(job(c, state), tools), asked = false;
   const firstFacts = result.state.brief!;
   if (result.status === 'needs_customer') {
-    asked = true;
+    asked = true; question = result.state.question;
     state = { ...result.state, question: undefined, answers: [{ question: result.state.question!, answer: c.answer ?? 'No, that is everything I know.' }] };
     result = await reception(job(c, state), tools);
     if (result.status === 'needs_customer') result = { ...result, stage: 'estimator' };
   }
   while (result.stage !== 'done') result = await (result.stage === 'critic' ? critic : estimator)(job(c, result.state), tools);
   const { brief, firstPicks = [], picks = [], quote, rounds, flags } = result.state;
-  return { id: c.id, asked, facts: (asked && c.answer ? brief : firstFacts)!, first: firstPicks, final: picks, total: quote?.total ?? null, rounds, flags };
+  return { id: c.id, asked, question, facts: (asked && c.answer ? brief : firstFacts)!, first: firstPicks, final: picks, total: quote?.total ?? null, rounds, flags };
 }
 
 /** Quotes with one mistake each that plain code can't prove, so the AI Critic has to notice it. */

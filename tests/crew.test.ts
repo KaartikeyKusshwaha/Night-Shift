@@ -41,6 +41,16 @@ test('a critic that is never satisfied stops after two rounds and uses at most 9
   const r = await row(id);
   assert.equal(r.status, 'ready'); assert.equal(r.state.rounds, 2); assert.match(r.state.flags.join(), /Not settled/); assert.ok(calls.length <= 8, String(calls.length));
 });
+test('an empty quote is checked by the critic before it reaches the owner', async () => {
+  const empty = { items: [], notCovered: ['mobile app'] };
+  const fixed = fakeAi(db, clock, (c, n) => c.worker === 'estimator' && n === 1 ? empty : c.worker === 'critic' && n === 1 ? { problems: ['They asked for a logo.'] } : goodCrew(c, n)), first = await send();
+  await work(db, fixed.tools, clock);
+  assert.equal((await row(first.id)).state.quote?.total, 19000);
+  const agreed = fakeAi(db, clock, (c, n) => c.worker === 'estimator' ? empty : goodCrew(c, n)), second = await send({ message: 'I only need a mobile app.' });
+  await work(db, agreed.tools, clock);
+  const r = await row(second.id);
+  assert.equal(r.status, 'ready'); assert.equal(r.state.quote, undefined); assert.match(r.state.flags.join(), /Nothing on the price list.*mobile app/);
+});
 test('a missing detail is asked for, and the answer reaches the crew', async () => {
   const { tools, calls } = fakeAi(db, clock, (c, n) => c.worker === 'reception' && n === 1 ? { ...goodCrew(c, n) as object, pages: null, question: 'How many pages do you need?' } : goodCrew(c, n)), { id } = await send();
   await work(db, tools, clock);

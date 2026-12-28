@@ -2,7 +2,7 @@
 
 A crew of AI workers that turns a customer's enquiry into a checked quote. A person approves it before anything is sent.
 
-> **Status:** built and tested on one computer. It is not deployed yet, and the real AI models have not been scored yet.
+> **Status:** built and tested on one computer. It is not deployed yet.
 
 **The problem:** a customer asks for a price at night, and a small business replies the next afternoon. Night Shift has the quote waiting in the morning.
 
@@ -47,7 +47,25 @@ Without `DATABASE_URL`, local work uses a small Postgres in `data/`.
 
 `npm test` covers money rules, a crash at each worker, both AI services failing, double approval, private web addresses and customer privacy. It also pushes 100 enquiries through at once with stand-in AI replies, and checks that no limit is passed and every enquiry finishes.
 
-`npm run evals` runs 30 enquiries on the real models: plain English, Hinglish, Hindi, missing details, discount demands and attempts to trick the AI. It scores the quotes with and without the Critic, and gives the Critic up to 20 quotes with planted mistakes. **It has not been run yet.** The results will go here, including the failures.
+`npm run evals` runs 30 enquiries on the real models: plain English, Hinglish, Hindi, missing details, discount demands and attempts to trick the AI. It scores the quotes with and without the Critic, and gives the Critic up to 20 quotes with planted mistakes.
+
+### Results on the real models, 29 December 2026
+
+| | Run 1 | Run 2 |
+|---|---|---|
+| Facts read correctly | 120 of 120 | 120 of 120 |
+| Asked a question only when needed | 24 of 30 | 30 of 30 |
+| Quotes fully correct, before the Critic | 30 of 30 | 29 of 30 |
+| Quotes fully correct, after the Critic | 30 of 30 | 29 of 30 |
+| Planted mistakes caught by the Critic | 19 of 20 | 20 of 20 |
+| Correct quotes sent back for no reason | 2 of 30 | 0 of 30 |
+
+- **Between the runs:** Reception stopped asking shops for a page count, the Critic got clearer counting rules, and Cloudflare was added.
+- **The failure in run 2:** Reception treated a request for a mobile app and a logo as "not an enquiry", so the logo was never quoted. That rule has been fixed and rechecked on that enquiry, but the full set has not been run again yet.
+- **Read these with care.** The same people wrote the instructions and the test enquiries, and the instructions were fixed using these same enquiries. The scores will be lower on messages from real customers.
+- **The Critic has not improved a real quote yet.** Its value so far shows only on planted mistakes.
+
+The full answers are in `evals/results-run1.json` and `evals/results-run2.json`.
 
 ## Limits
 

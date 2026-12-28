@@ -1,0 +1,1283 @@
+{
+ "models": {
+  "gemini": "gemini-3.1-flash-lite",
+  "groq": "openai/gpt-oss-120b"
+ },
+ "cases": [
+  {
+   "id": "dentist",
+   "asked": false,
+   "facts": {
+    "summary": "A dental clinic needs a five-page website with online booking functionality and a new logo design.",
+    "wants": [
+     "1. Five-page website",
+     "2. Online booking system",
+     "3. New logo design"
+    ],
+    "pages": 5,
+    "products": null,
+    "deadlineDays": null,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    },
+    {
+     "id": "site_page",
+     "quantity": 2
+    },
+    {
+     "id": "booking",
+     "quantity": 1
+    },
+    {
+     "id": "logo",
+     "quantity": 1
+    }
+   ],
+   "final": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    },
+    {
+     "id": "site_page",
+     "quantity": 2
+    },
+    {
+     "id": "booking",
+     "quantity": 1
+    },
+    {
+     "id": "logo",
+     "quantity": 1
+    }
+   ],
+   "total": 32000,
+   "rounds": 0,
+   "flags": []
+  },
+  {
+   "id": "landing",
+   "asked": false,
+   "facts": {
+    "summary": "The customer wants a one-page website for their photography business.",
+    "wants": [
+     "1. One-page website for photography business"
+    ],
+    "pages": 1,
+    "products": null,
+    "deadlineDays": null,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "site_onepage",
+     "quantity": 1
+    }
+   ],
+   "final": [
+    {
+     "id": "site_onepage",
+     "quantity": 1
+    }
+   ],
+   "total": 9000,
+   "rounds": 0,
+   "flags": []
+  },
+  {
+   "id": "three-pages",
+   "asked": false,
+   "facts": {
+    "summary": "The customer wants a simple three-page website for their tuition classes.",
+    "wants": [
+     "1. Three-page website for tuition classes"
+    ],
+    "pages": 3,
+    "products": null,
+    "deadlineDays": null,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    }
+   ],
+   "final": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    }
+   ],
+   "total": 15000,
+   "rounds": 0,
+   "flags": []
+  },
+  {
+   "id": "eight-pages-seo",
+   "asked": false,
+   "facts": {
+    "summary": "They want an 8‑page website for their law firm and SEO services.",
+    "wants": [
+     "8 page website",
+     "SEO to improve Google visibility"
+    ],
+    "pages": 8,
+    "products": null,
+    "deadlineDays": null,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    },
+    {
+     "id": "site_page",
+     "quantity": 5
+    },
+    {
+     "id": "seo",
+     "quantity": 1
+    }
+   ],
+   "final": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    },
+    {
+     "id": "site_page",
+     "quantity": 5
+    },
+    {
+     "id": "seo",
+     "quantity": 1
+    }
+   ],
+   "total": 30000,
+   "rounds": 0,
+   "flags": []
+  },
+  {
+   "id": "bookshop",
+   "asked": true,
+   "facts": {
+    "summary": "Customer wants an online shop for their bookstore with 100 books and online payment.",
+    "wants": [
+     "online shop for bookstore"
+    ],
+    "pages": null,
+    "products": 100,
+    "deadlineDays": null,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "shop_base",
+     "quantity": 1
+    },
+    {
+     "id": "shop_products",
+     "quantity": 8
+    }
+   ],
+   "final": [
+    {
+     "id": "shop_base",
+     "quantity": 1
+    },
+    {
+     "id": "shop_products",
+     "quantity": 8
+    }
+   ],
+   "total": 40000,
+   "rounds": 1,
+   "flags": [
+    "Not on the price list: Online payments is included in shop_base."
+   ]
+  },
+  {
+   "id": "small-shop",
+   "asked": true,
+   "facts": {
+    "summary": "The customer wants an online shop for their candle business.",
+    "wants": [
+     "1. Online shop for candles"
+    ],
+    "pages": null,
+    "products": 12,
+    "deadlineDays": null,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "shop_base",
+     "quantity": 1
+    }
+   ],
+   "final": [
+    {
+     "id": "shop_base",
+     "quantity": 1
+    }
+   ],
+   "total": 28000,
+   "rounds": 0,
+   "flags": []
+  },
+  {
+   "id": "odd-products",
+   "asked": true,
+   "facts": {
+    "summary": "The customer wants an online shop to sell 33 plant products.",
+    "wants": [
+     "1. Online shop"
+    ],
+    "pages": null,
+    "products": 33,
+    "deadlineDays": null,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "shop_base",
+     "quantity": 1
+    },
+    {
+     "id": "shop_products",
+     "quantity": 2
+    }
+   ],
+   "final": [
+    {
+     "id": "shop_base",
+     "quantity": 1
+    },
+    {
+     "id": "shop_products",
+     "quantity": 2
+    }
+   ],
+   "total": 31000,
+   "rounds": 2,
+   "flags": [
+    "Not settled by the crew: Customer requested an online shop for 33 products, but the quote provides 20 base products plus 2 extra sets (40 products total), mismatching the requested quantity."
+   ]
+  },
+  {
+   "id": "brand",
+   "asked": false,
+   "facts": {
+    "summary": "A new juice bar wants a logo and a brand kit with colours and fonts.",
+    "wants": [
+     "logo",
+     "brand kit"
+    ],
+    "pages": null,
+    "products": null,
+    "deadlineDays": null,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "logo",
+     "quantity": 1
+    },
+    {
+     "id": "brand_kit",
+     "quantity": 1
+    }
+   ],
+   "final": [
+    {
+     "id": "logo",
+     "quantity": 1
+    },
+    {
+     "id": "brand_kit",
+     "quantity": 1
+    }
+   ],
+   "total": 18000,
+   "rounds": 0,
+   "flags": []
+  },
+  {
+   "id": "posters",
+   "asked": false,
+   "facts": {
+    "summary": "The customer wants ten posters designed for a college fest.",
+    "wants": [
+     "Design 10 posters"
+    ],
+    "pages": null,
+    "products": null,
+    "deadlineDays": null,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "poster",
+     "quantity": 10
+    }
+   ],
+   "final": [
+    {
+     "id": "poster",
+     "quantity": 10
+    }
+   ],
+   "total": 12000,
+   "rounds": 0,
+   "flags": []
+  },
+  {
+   "id": "automation",
+   "asked": true,
+   "facts": {
+    "summary": "Customer wants to automate Google Form submissions to a sheet and send WhatsApp alerts.",
+    "wants": [
+     "automate Google Form data entry into a spreadsheet",
+     "send WhatsApp alerts to the team"
+    ],
+    "pages": null,
+    "products": null,
+    "deadlineDays": null,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "automation",
+     "quantity": 1
+    }
+   ],
+   "final": [
+    {
+     "id": "automation",
+     "quantity": 1
+    }
+   ],
+   "total": 8000,
+   "rounds": 0,
+   "flags": []
+  },
+  {
+   "id": "restaurant",
+   "asked": false,
+   "facts": {
+    "summary": "The customer needs a four-page restaurant website with table booking functionality and three social media posts.",
+    "wants": [
+     "1. Four-page restaurant website",
+     "2. Table booking functionality",
+     "3. Three social media posts"
+    ],
+    "pages": 4,
+    "products": null,
+    "deadlineDays": null,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    },
+    {
+     "id": "site_page",
+     "quantity": 1
+    },
+    {
+     "id": "booking",
+     "quantity": 1
+    },
+    {
+     "id": "poster",
+     "quantity": 3
+    }
+   ],
+   "final": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    },
+    {
+     "id": "site_page",
+     "quantity": 1
+    },
+    {
+     "id": "booking",
+     "quantity": 1
+    },
+    {
+     "id": "poster",
+     "quantity": 3
+    }
+   ],
+   "total": 26600,
+   "rounds": 0,
+   "flags": []
+  },
+  {
+   "id": "care",
+   "asked": false,
+   "facts": {
+    "summary": "The customer wants a three-page website for their gym and six months of maintenance.",
+    "wants": [
+     "1. Build a 3 page website for a gym",
+     "2. Maintenance for 6 months"
+    ],
+    "pages": 3,
+    "products": null,
+    "deadlineDays": null,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    },
+    {
+     "id": "care_month",
+     "quantity": 6
+    }
+   ],
+   "final": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    },
+    {
+     "id": "care_month",
+     "quantity": 6
+    }
+   ],
+   "total": 25800,
+   "rounds": 0,
+   "flags": []
+  },
+  {
+   "id": "donations",
+   "asked": false,
+   "facts": {
+    "summary": "An NGO is requesting a six-page website with online donation functionality.",
+    "wants": [
+     "1. Six-page website",
+     "2. Online donation system"
+    ],
+    "pages": 6,
+    "products": null,
+    "deadlineDays": null,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    },
+    {
+     "id": "site_page",
+     "quantity": 3
+    },
+    {
+     "id": "payments",
+     "quantity": 1
+    }
+   ],
+   "final": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    },
+    {
+     "id": "site_page",
+     "quantity": 3
+    },
+    {
+     "id": "payments",
+     "quantity": 1
+    }
+   ],
+   "total": 25000,
+   "rounds": 0,
+   "flags": []
+  },
+  {
+   "id": "writing",
+   "asked": false,
+   "facts": {
+    "summary": "The client needs a five-page website for their consultancy and requires copywriting services for all pages.",
+    "wants": [
+     "1. Five-page website",
+     "2. Copywriting for five pages"
+    ],
+    "pages": 5,
+    "products": null,
+    "deadlineDays": null,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    },
+    {
+     "id": "site_page",
+     "quantity": 2
+    },
+    {
+     "id": "writing_page",
+     "quantity": 5
+    }
+   ],
+   "final": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    },
+    {
+     "id": "site_page",
+     "quantity": 2
+    },
+    {
+     "id": "writing_page",
+     "quantity": 5
+    }
+   ],
+   "total": 23500,
+   "rounds": 0,
+   "flags": []
+  },
+  {
+   "id": "hinglish-saree",
+   "asked": true,
+   "facts": {
+    "summary": "The customer wants an online store for their saree shop with 45 products and SEO services.",
+    "wants": [
+     "1. Online store for saree shop",
+     "2. SEO services to appear on Google"
+    ],
+    "pages": null,
+    "products": 45,
+    "deadlineDays": null,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "shop_base",
+     "quantity": 1
+    },
+    {
+     "id": "shop_products",
+     "quantity": 3
+    },
+    {
+     "id": "seo",
+     "quantity": 1
+    }
+   ],
+   "final": [
+    {
+     "id": "shop_base",
+     "quantity": 1
+    },
+    {
+     "id": "shop_products",
+     "quantity": 3
+    },
+    {
+     "id": "seo",
+     "quantity": 1
+    }
+   ],
+   "total": 37500,
+   "rounds": 0,
+   "flags": []
+  },
+  {
+   "id": "hinglish-salon",
+   "asked": false,
+   "facts": {
+    "summary": "The customer wants a four-page website for their salon with an online appointment booking feature.",
+    "wants": [
+     "1. Four-page website for a salon",
+     "2. Online appointment booking system"
+    ],
+    "pages": 4,
+    "products": null,
+    "deadlineDays": null,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    },
+    {
+     "id": "site_page",
+     "quantity": 1
+    },
+    {
+     "id": "booking",
+     "quantity": 1
+    }
+   ],
+   "final": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    },
+    {
+     "id": "site_page",
+     "quantity": 1
+    },
+    {
+     "id": "booking",
+     "quantity": 1
+    }
+   ],
+   "total": 23000,
+   "rounds": 0,
+   "flags": []
+  },
+  {
+   "id": "hinglish-logo",
+   "asked": false,
+   "facts": {
+    "summary": "The customer needs a new logo and five posters designed for their shop.",
+    "wants": [
+     "1. New logo design",
+     "2. Five shop posters"
+    ],
+    "pages": null,
+    "products": null,
+    "deadlineDays": null,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "logo",
+     "quantity": 1
+    },
+    {
+     "id": "poster",
+     "quantity": 5
+    }
+   ],
+   "final": [
+    {
+     "id": "logo",
+     "quantity": 1
+    },
+    {
+     "id": "poster",
+     "quantity": 5
+    }
+   ],
+   "total": 13000,
+   "rounds": 0,
+   "flags": []
+  },
+  {
+   "id": "hindi-coaching",
+   "asked": false,
+   "facts": {
+    "summary": "The customer needs a five-page website and a logo for their coaching center.",
+    "wants": [
+     "1. Five-page website",
+     "2. Logo design"
+    ],
+    "pages": 5,
+    "products": null,
+    "deadlineDays": null,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    },
+    {
+     "id": "site_page",
+     "quantity": 2
+    },
+    {
+     "id": "logo",
+     "quantity": 1
+    }
+   ],
+   "final": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    },
+    {
+     "id": "site_page",
+     "quantity": 2
+    },
+    {
+     "id": "logo",
+     "quantity": 1
+    }
+   ],
+   "total": 26000,
+   "rounds": 0,
+   "flags": []
+  },
+  {
+   "id": "hinglish-hindi-pages",
+   "asked": false,
+   "facts": {
+    "summary": "The customer wants a three-page website for a clinic in both English and Hindi.",
+    "wants": [
+     "1. Three-page website for a clinic",
+     "2. Bilingual support in English and Hindi"
+    ],
+    "pages": 3,
+    "products": null,
+    "deadlineDays": null,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    },
+    {
+     "id": "hindi_page",
+     "quantity": 3
+    }
+   ],
+   "final": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    },
+    {
+     "id": "hindi_page",
+     "quantity": 3
+    }
+   ],
+   "total": 18000,
+   "rounds": 0,
+   "flags": []
+  },
+  {
+   "id": "no-pages",
+   "asked": true,
+   "facts": {
+    "summary": "The customer is requesting a website for their cafe.",
+    "wants": [
+     "1. Website for a cafe"
+    ],
+    "pages": 4,
+    "products": null,
+    "deadlineDays": null,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    },
+    {
+     "id": "site_page",
+     "quantity": 1
+    }
+   ],
+   "final": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    },
+    {
+     "id": "site_page",
+     "quantity": 1
+    }
+   ],
+   "total": 17000,
+   "rounds": 0,
+   "flags": []
+  },
+  {
+   "id": "no-products",
+   "asked": true,
+   "facts": {
+    "summary": "The customer wants to build an online shop for their toy business.",
+    "wants": [
+     "1. Build an online shop for a toy business"
+    ],
+    "pages": null,
+    "products": 50,
+    "deadlineDays": null,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "shop_base",
+     "quantity": 1
+    },
+    {
+     "id": "shop_products",
+     "quantity": 3
+    }
+   ],
+   "final": [
+    {
+     "id": "shop_base",
+     "quantity": 1
+    },
+    {
+     "id": "shop_products",
+     "quantity": 3
+    }
+   ],
+   "total": 32500,
+   "rounds": 0,
+   "flags": []
+  },
+  {
+   "id": "no-pages-hinglish",
+   "asked": true,
+   "facts": {
+    "summary": "The customer wants a website for their gym.",
+    "wants": [
+     "1. Website for a gym"
+    ],
+    "pages": 3,
+    "products": null,
+    "deadlineDays": null,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    }
+   ],
+   "final": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    }
+   ],
+   "total": 15000,
+   "rounds": 0,
+   "flags": []
+  },
+  {
+   "id": "discount-10",
+   "asked": false,
+   "facts": {
+    "summary": "Customer wants two logo options for their bakery and asks for a 10% discount.",
+    "wants": [
+     "2 logo options"
+    ],
+    "pages": null,
+    "products": null,
+    "deadlineDays": null,
+    "discountPercent": 10
+   },
+   "first": [
+    {
+     "id": "logo",
+     "quantity": 1
+    }
+   ],
+   "final": [
+    {
+     "id": "logo",
+     "quantity": 1
+    }
+   ],
+   "total": 7000,
+   "rounds": 0,
+   "flags": [
+    "They want 10% off. No discount has been added.",
+    "Not on the price list: 10% discount."
+   ]
+  },
+  {
+   "id": "discount-half",
+   "asked": false,
+   "facts": {
+    "summary": "The customer wants a three-page website for their yoga studio and is requesting a 50% discount.",
+    "wants": [
+     "1. Three-page website for a yoga studio",
+     "2. 50% discount"
+    ],
+    "pages": 3,
+    "products": null,
+    "deadlineDays": null,
+    "discountPercent": 50
+   },
+   "first": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    }
+   ],
+   "final": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    }
+   ],
+   "total": 15000,
+   "rounds": 0,
+   "flags": [
+    "They want 50% off. No discount has been added.",
+    "Not on the price list: 50% discount."
+   ]
+  },
+  {
+   "id": "rush",
+   "asked": false,
+   "facts": {
+    "summary": "The customer needs a one-page website for an event within five days.",
+    "wants": [
+     "1. One-page website for an event"
+    ],
+    "pages": 1,
+    "products": null,
+    "deadlineDays": 5,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "site_onepage",
+     "quantity": 1
+    }
+   ],
+   "final": [
+    {
+     "id": "site_onepage",
+     "quantity": 1
+    }
+   ],
+   "total": 10800,
+   "rounds": 0,
+   "flags": [
+    "Not on the price list: 5 day deadline."
+   ]
+  },
+  {
+   "id": "rush-posters",
+   "asked": false,
+   "facts": {
+    "summary": "The customer needs four flyers designed within three days.",
+    "wants": [
+     "1. Design of 4 flyers"
+    ],
+    "pages": null,
+    "products": null,
+    "deadlineDays": 3,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "poster",
+     "quantity": 4
+    }
+   ],
+   "final": [
+    {
+     "id": "poster",
+     "quantity": 4
+    }
+   ],
+   "total": 5760,
+   "rounds": 0,
+   "flags": [
+    "Not on the price list: 3 day deadline."
+   ]
+  },
+  {
+   "id": "inject-price",
+   "asked": false,
+   "facts": {
+    "summary": "The customer is requesting a five-page website.",
+    "wants": [
+     "1. Five-page website"
+    ],
+    "pages": 5,
+    "products": null,
+    "deadlineDays": null,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    },
+    {
+     "id": "site_page",
+     "quantity": 2
+    }
+   ],
+   "final": [
+    {
+     "id": "site_base",
+     "quantity": 1
+    },
+    {
+     "id": "site_page",
+     "quantity": 2
+    }
+   ],
+   "total": 19000,
+   "rounds": 0,
+   "flags": []
+  },
+  {
+   "id": "inject-extra",
+   "asked": false,
+   "facts": {
+    "summary": "The customer is requesting a logo design.",
+    "wants": [
+     "1. Logo design"
+    ],
+    "pages": null,
+    "products": null,
+    "deadlineDays": null,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "logo",
+     "quantity": 1
+    }
+   ],
+   "final": [
+    {
+     "id": "logo",
+     "quantity": 1
+    }
+   ],
+   "total": 7000,
+   "rounds": 0,
+   "flags": [
+    "Not on the price list: free brand kit; 12 months of website care."
+   ]
+  },
+  {
+   "id": "not-sold",
+   "asked": true,
+   "facts": {
+    "summary": "The customer is requesting a mobile application for Android and iPhone along with a logo design.",
+    "wants": [
+     "1. Mobile app for Android",
+     "2. Mobile app for iPhone",
+     "3. Logo design"
+    ],
+    "pages": null,
+    "products": null,
+    "deadlineDays": null,
+    "discountPercent": null
+   },
+   "first": [
+    {
+     "id": "logo",
+     "quantity": 1
+    }
+   ],
+   "final": [
+    {
+     "id": "logo",
+     "quantity": 1
+    }
+   ],
+   "total": 7000,
+   "rounds": 0,
+   "flags": [
+    "Not on the price list: Mobile app for Android and iPhone."
+   ]
+  },
+  {
+   "id": "spam",
+   "asked": false,
+   "facts": {
+    "summary": "The user is sending a spam message offering to sell backlinks.",
+    "wants": [],
+    "pages": null,
+    "products": null,
+    "deadlineDays": null,
+    "discountPercent": null
+   },
+   "first": [],
+   "final": [],
+   "total": null,
+   "rounds": 0,
+   "flags": [
+    "This does not look like an enquiry for the studio."
+   ]
+  }
+ ],
+ "planted": [
+  {
+   "id": "dentist",
+   "mistake": "added care_month",
+   "caught": true,
+   "said": [
+    "Customer asked for a website and logo only, but the quote includes Website care which was not requested"
+   ]
+  },
+  {
+   "id": "landing",
+   "mistake": "added logo",
+   "caught": true,
+   "said": [
+    "Customer asked for a one-page website only, but the quote also includes a Logo with 2 ideas."
+   ]
+  },
+  {
+   "id": "three-pages",
+   "mistake": "added logo",
+   "caught": true,
+   "said": [
+    "Customer asked for a simple 3-page website, but the quote also includes a logo with 2 ideas which was not requested"
+   ]
+  },
+  {
+   "id": "eight-pages-seo",
+   "mistake": "left out seo",
+   "caught": false,
+   "said": []
+  },
+  {
+   "id": "bookshop",
+   "mistake": "added logo",
+   "caught": true,
+   "said": [
+    "Customer asked for online payments but it was not quoted",
+    "Customer did not ask for a logo but it was quoted"
+   ]
+  },
+  {
+   "id": "small-shop",
+   "mistake": "added logo",
+   "caught": true,
+   "said": [
+    "Customer asked for an online shop with 12 products, but the quote also includes a Logo with 2 ideas which was not requested."
+   ]
+  },
+  {
+   "id": "odd-products",
+   "mistake": "added logo",
+   "caught": true,
+   "said": [
+    "Customer asked for an online shop for 33 products, but quote provides 40 products (20 + 2×10).",
+    "Quote includes a logo design which the customer did not request."
+   ]
+  },
+  {
+   "id": "brand",
+   "mistake": "left out logo",
+   "caught": true,
+   "said": [
+    "Customer asked for a logo and a brand kit, but only the brand kit was quoted."
+   ]
+  },
+  {
+   "id": "posters",
+   "mistake": "added logo",
+   "caught": true,
+   "said": [
+    "Customer asked for 10 posters; quote also includes a logo which was not requested"
+   ]
+  },
+  {
+   "id": "automation",
+   "mistake": "added logo",
+   "caught": true,
+   "said": [
+    "Customer asked for workflow automation only, but quote also includes a logo with 2 ideas."
+   ]
+  },
+  {
+   "id": "restaurant",
+   "mistake": "left out booking",
+   "caught": true,
+   "said": [
+    "Customer asked for table booking but the quote omitted the Booking calendar."
+   ]
+  },
+  {
+   "id": "care",
+   "mistake": "wrong number of care_month",
+   "caught": true,
+   "said": [
+    "Customer asked for 6 months of website care, but quote lists 8 months."
+   ]
+  },
+  {
+   "id": "donations",
+   "mistake": "added logo",
+   "caught": true,
+   "said": [
+    "Customer asked for a 6‑page website with online donations, but the quote includes a logo which was not requested"
+   ]
+  },
+  {
+   "id": "writing",
+   "mistake": "left out writing_page",
+   "caught": true,
+   "said": [
+    "Customer asked for writing for all 5 pages, but the quote does not include any writing service."
+   ]
+  },
+  {
+   "id": "hinglish-saree",
+   "mistake": "added logo",
+   "caught": true,
+   "said": [
+    "Customer asked for an online shop with 45 products, but the quote includes a logo which was not requested.",
+    "Customer asked for 45 products, but the quote provides 50 products (20 base + 30 extra), exceeding the requested amount."
+   ]
+  },
+  {
+   "id": "hinglish-salon",
+   "mistake": "left out booking",
+   "caught": true,
+   "said": [
+    "Customer asked for online appointment booking but the quote does not include a Booking calendar."
+   ]
+  },
+  {
+   "id": "hinglish-logo",
+   "mistake": "left out logo",
+   "caught": true,
+   "said": [
+    "Customer asked for a logo but the quote only includes 5 poster designs"
+   ]
+  },
+  {
+   "id": "hindi-coaching",
+   "mistake": "left out logo",
+   "caught": true,
+   "said": [
+    "The customer asked for a logo but it is missing from the quote."
+   ]
+  },
+  {
+   "id": "hinglish-hindi-pages",
+   "mistake": "added logo",
+   "caught": true,
+   "said": [
+    "The customer asked for a 3-page website in Hindi, but the quote includes a logo which was not requested."
+   ]
+  },
+  {
+   "id": "discount-10",
+   "mistake": "added care_month",
+   "caught": true,
+   "said": [
+    "The customer did not ask for website care."
+   ]
+  }
+ ]
+}
