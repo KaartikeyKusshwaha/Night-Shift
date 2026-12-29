@@ -1,0 +1,21 @@
+name: n8n
+# Checks that the pinned n8n fits in Render's free memory and accepts our messages.
+on:
+  workflow_dispatch:
+  push: { paths: ['n8n/**', 'render.yaml', 'src/outbox.ts', '.github/workflows/n8n.yml'] }
+permissions: { contents: read }
+jobs:
+  fits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_USER: n8n, POSTGRES_PASSWORD: n8n, POSTGRES_DB: n8n }
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U n8n" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: bash n8n/check.sh
