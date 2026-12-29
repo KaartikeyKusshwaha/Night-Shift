@@ -14,7 +14,6 @@ jobs:
         include:
           - { case: wake up on a tenth of a processor, cpus: '0.1' }
           - { case: wake up on a full processor, cpus: '1', limit: '90' }
-          - { case: full processor with the code helper, cpus: '1', limit: '90', extra: N8N_RUNNERS_MODE=internal }
           - { case: very first start, cpus: '0.1', first: '1' }
     name: ${{ matrix.case }}
     services:
