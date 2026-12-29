@@ -67,6 +67,15 @@ Without `DATABASE_URL`, local work uses a small Postgres in `data/`.
 
 The full answers are in `evals/results-run1.json` and `evals/results-run2.json`.
 
+### Does n8n fit on a free server?
+
+`n8n/check.sh` runs the pinned n8n on GitHub with 512 MB of memory and a tenth of a processor, about the size of Render's free plan. It sends 21 messages through the app's own sending code, with Gmail replaced by an empty step.
+
+- All 21 messages were confirmed. A wrong secret was refused.
+- With n8n's helper for code steps switched on, n8n ran out of memory at start. These workflows have no code steps, so it is switched off.
+- Waking up took about 3 minutes in this check. n8n answers "200 OK, starting up" before it is ready, so the app waits for its readiness address before handing over an email.
+- Memory is close to the limit (about 350 to 375 MB held by programs), so more workflows would need a bigger server.
+
 ## Limits
 
 - Tin Lantern Studio, the business in this demo, is invented.
