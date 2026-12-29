@@ -13,6 +13,6 @@ export default function Layout({ children }: { children: ReactNode }) {
   return <html lang="en"><body>
     <header className="top"><Link href="/" className="brand">Night Shift</Link><nav><Link href="/">New enquiry</Link><Link href="/office">Office</Link></nav></header>
     <main>{children}</main>
-    <footer>{business.note} It takes no payments and does no real work.</footer>
+    <footer>{business.note} It takes no payments and does no real work. <Link href="/privacy">Privacy</Link></footer>
   </body></html>;
 }
