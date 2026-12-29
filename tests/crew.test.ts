@@ -155,6 +155,8 @@ test('n8n answers are read carefully', async () => {
   assert.equal(await outcome(200, () => new Response('', { status: 500 })), 'unsure');
   assert.equal(await outcome(200, () => { throw new Error('timeout'); }), 'unsure');
   assert.equal(await outcome(200, () => new Response('', { status: 404 })), 'retry');
+  assert.equal(await outcome(200, () => Response.json({ message: 'Database is not ready!' }, { status: 503 })), 'retry');
+  assert.equal(await outcome(200, () => new Response('Service Unavailable', { status: 503 })), 'unsure');
   assert.equal((await n8nSender(undefined, undefined)('id1', m)).outcome, 'retry');
 });
 

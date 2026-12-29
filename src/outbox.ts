@@ -53,6 +53,8 @@ export function n8nSender(base: string | undefined, secret: string | undefined, 
       }
       // These answers mean the workflow never started.
       if ([401, 403, 404].includes(response.status)) return { outcome: 'retry', note: `n8n refused the message (${response.status}).` };
+      // n8n sends exactly this before it looks at the workflow, when its own database connection drops for a moment.
+      if (response.status === 503 && (await response.text().catch(() => '')).includes('Database is not ready')) return { outcome: 'retry', note: 'n8n lost its database for a moment.' };
       return { outcome: 'unsure', note: `n8n answered with error ${response.status}.` };
     } catch { return { outcome: 'unsure', note: 'n8n did not answer in time.' }; }
   };
