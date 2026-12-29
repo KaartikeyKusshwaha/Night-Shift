@@ -22,7 +22,7 @@ jq '.id="checkworkflow1"
 jq -n --arg v "$N8N_SECRET" '[{id:"checksecret1",name:"Night Shift secret",type:"httpHeaderAuth",data:{name:"X-Night-Shift",value:$v}}]' > "$work/credentials.json"
 chmod 644 "$work"/*
 once() { docker run --rm --network host --env-file "$work/env" -v "$work:/check:ro" "$image" "$@" 2>&1 | grep -v ' migration '; }
-healthy() { for _ in $(seq 120); do curl -fs -o /dev/null http://127.0.0.1:5678/healthz && return; sleep 1; done; docker logs setup | tail -20; return 1; }
+healthy() { for _ in $(seq 120); do curl -fs -o /dev/null http://127.0.0.1:5678/healthz/readiness && return; sleep 1; done; docker logs setup | tail -20; return 1; }
 docker pull -q "$image"
 # FIRST_START=1 measures the very first start, on an empty database, and stops there.
 if [ -z "${FIRST_START:-}" ]; then

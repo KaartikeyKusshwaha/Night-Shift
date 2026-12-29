@@ -41,7 +41,8 @@ export function n8nSender(base: string | undefined, secret: string | undefined, 
   return async (id, message) => {
     if (!base || !secret) return { outcome: 'retry', note: 'n8n is not connected yet.' };
     try {
-      const health = await send(new URL('/healthz', base), { signal: AbortSignal.timeout(90_000) });
+      // Plain /healthz says ok too early: n8n then answers every request with a 200 "starting up" page.
+      const health = await send(new URL('/healthz/readiness', base), { signal: AbortSignal.timeout(90_000) });
       if (!health.ok) return { outcome: 'retry', note: 'n8n is still waking up.' };
     } catch { return { outcome: 'retry', note: 'n8n is still waking up.' }; }
     try {

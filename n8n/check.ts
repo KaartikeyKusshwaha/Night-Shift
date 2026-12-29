@@ -6,11 +6,11 @@ const seconds = () => Math.round((Date.now() - started) / 1000);
 const pause = (ms: number) => new Promise(done => setTimeout(done, ms));
 const email = { kind: 'email', to: 'nobody@example.com', subject: 'Check', text: 'Line one\n"Quoted" ₹1,000' } as const;
 
-while (!(await fetch(`${base}/healthz`).then(r => r.ok, () => false))) {
+while (!(await fetch(`${base}/healthz/readiness`).then(r => r.ok, () => false))) {
   assert.ok(seconds() < 600, 'n8n did not start within 10 minutes');
   await pause(1000);
 }
-console.log(`n8n answered its health check after ${seconds()} s`);
+console.log(`n8n was ready after ${seconds()} s`);
 if (process.env.FIRST_START) process.exit(0);
 
 const send = n8nSender(base, process.env.N8N_SECRET);
