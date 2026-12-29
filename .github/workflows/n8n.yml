@@ -8,6 +8,14 @@ jobs:
   fits:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { case: wake up on a tenth of a processor, cpus: '0.1' }
+          - { case: wake up on a full processor, cpus: '1' }
+          - { case: very first start, cpus: '0.1', first: '1' }
+    name: ${{ matrix.case }}
     services:
       postgres:
         image: postgres:17
@@ -19,3 +27,4 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: bash n8n/check.sh
+        env: { CPUS: '${{ matrix.cpus }}', FIRST_START: '${{ matrix.first }}' }

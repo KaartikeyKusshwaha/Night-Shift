@@ -21,16 +21,24 @@ jq '.id="checkworkflow1"
   | (.nodes[] | select(.id=="from-night-shift").credentials.httpHeaderAuth.id) = "checksecret1"' n8n/send-email.json > "$work/workflow.json"
 jq -n --arg v "$N8N_SECRET" '[{id:"checksecret1",name:"Night Shift secret",type:"httpHeaderAuth",data:{name:"X-Night-Shift",value:$v}}]' > "$work/credentials.json"
 chmod 644 "$work"/*
-once() { docker run --rm --network host --env-file "$work/env" -v "$work:/check:ro" "$image" "$@"; }
-once import:credentials --input=/check/credentials.json
-once import:workflow --input=/check/workflow.json
-once publish:workflow --id=checkworkflow1
+once() { docker run --rm --network host --env-file "$work/env" -v "$work:/check:ro" "$image" "$@" 2>&1 | grep -v ' migration '; }
+healthy() { for _ in $(seq 120); do curl -fs -o /dev/null http://127.0.0.1:5678/healthz && return; sleep 1; done; docker logs setup | tail -20; return 1; }
+docker pull -q "$image"
+# FIRST_START=1 measures the very first start, on an empty database, and stops there.
+if [ -z "${FIRST_START:-}" ]; then
+  # One normal start creates the tables and the encryption key. Importing a secret needs both.
+  docker run -d --name setup --network host --env-file "$work/env" "$image" >/dev/null
+  healthy; docker stop setup >/dev/null; docker rm setup >/dev/null
+  once import:credentials --input=/check/credentials.json
+  once import:workflow --input=/check/workflow.json
+  once publish:workflow --id=checkworkflow1
+fi
 docker run -d --name n8n --network host --env-file "$work/env" --memory=512m --memory-swap=512m --cpus="${CPUS:-0.1}" "$image" >/dev/null
 code=0
 node --experimental-strip-types n8n/check.ts || code=$?
 docker inspect n8n --format 'running={{.State.Running}} out-of-memory={{.State.OOMKilled}} restarts={{.RestartCount}}'
 docker exec n8n sh -c 'echo "peak MB, with file cache: $(( $(cat /sys/fs/cgroup/memory.peak) / 1048576 ))"; awk "/^anon /{printf \"memory held now, MB: %d\n\", \$2/1048576}" /sys/fs/cgroup/memory.stat; cat /sys/fs/cgroup/memory.events' || true
-docker logs n8n 2>&1 | tail -40
+docker logs n8n 2>&1 | grep -v ' migration ' | tail -40
 [ "$(docker inspect n8n --format '{{.State.Running}} {{.State.OOMKilled}}')" = "true false" ] || code=1
 docker rm -f n8n >/dev/null
 exit "$code"

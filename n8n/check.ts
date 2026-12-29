@@ -11,6 +11,7 @@ while (!(await fetch(`${base}/healthz`).then(r => r.ok, () => false))) {
   await pause(1000);
 }
 console.log(`n8n answered its health check after ${seconds()} s`);
+if (process.env.FIRST_START) process.exit(0);
 
 const send = n8nSender(base, process.env.N8N_SECRET);
 let first = await send('first', email);
