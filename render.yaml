@@ -45,6 +45,9 @@ services:
       - { key: DB_POSTGRESDB_POOL_SIZE, value: "2" }
       # Keeps n8n inside 512 MB.
       - { key: NODE_OPTIONS, value: --max-old-space-size=380 }
+      # n8n's helper for code steps. We have none, so nothing is started for it.
+      - { key: N8N_RUNNERS_MODE, value: external }
+      - { key: N8N_RUNNERS_AUTH_TOKEN, generateValue: true }
       - { key: EXECUTIONS_DATA_PRUNE, value: "true" }
       - { key: EXECUTIONS_DATA_MAX_AGE, value: "72" }
       - { key: EXECUTIONS_DATA_SAVE_ON_SUCCESS, value: none }

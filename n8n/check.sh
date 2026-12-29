@@ -14,6 +14,8 @@ DB_POSTGRESDB_HOST=127.0.0.1
 DB_POSTGRESDB_USER=n8n
 DB_POSTGRESDB_PASSWORD=n8n
 N8N_ENCRYPTION_KEY=only-for-this-check
+N8N_RUNNERS_AUTH_TOKEN=only-for-this-check
+${EXTRA_ENV:-}
 N8N_WEBHOOK_URL=http://127.0.0.1:5678/
 ENV
 jq '.id="checkworkflow1"
@@ -36,9 +38,9 @@ fi
 docker run -d --name n8n --network host --env-file "$work/env" --memory=512m --memory-swap=512m --cpus="${CPUS:-0.1}" "$image" >/dev/null
 code=0
 node --experimental-strip-types n8n/check.ts || code=$?
-docker inspect n8n --format 'running={{.State.Running}} out-of-memory={{.State.OOMKilled}} restarts={{.RestartCount}}'
-docker exec n8n sh -c 'echo "peak MB, with file cache: $(( $(cat /sys/fs/cgroup/memory.peak) / 1048576 ))"; awk "/^anon /{printf \"memory held now, MB: %d\n\", \$2/1048576}" /sys/fs/cgroup/memory.stat; cat /sys/fs/cgroup/memory.events' || true
-docker logs n8n 2>&1 | grep -v ' migration ' | tail -40
+docker inspect n8n --format 'running={{.State.Running}} exit={{.State.ExitCode}} out-of-memory={{.State.OOMKilled}}'
+docker exec n8n sh -c 'echo "peak MB, with file cache: $(( $(cat /sys/fs/cgroup/memory.peak) / 1048576 ))"; awk "/^anon /{printf \"held by programs now, MB: %d\n\", \$2/1048576}" /sys/fs/cgroup/memory.stat; grep -E "^(max|oom_kill) " /sys/fs/cgroup/memory.events' || true
+docker logs --timestamps n8n 2>&1 | grep -v ' migration ' | tail -60
 [ "$(docker inspect n8n --format '{{.State.Running}} {{.State.OOMKilled}}')" = "true false" ] || code=1
 docker rm -f n8n >/dev/null
 exit "$code"
