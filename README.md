@@ -81,7 +81,7 @@ The full answers are in `evals/results-run1.json`, `evals/results-run2.json` and
 ## Limits
 
 - Tin Lantern Studio, the business in this demo, is invented.
-- Free servers sleep, so the first visit can take about a minute, and the schedule can run late.
+- Free servers sleep, so the first visit can take about a minute. If it shows "502 Bad Gateway", refresh after a few seconds. The schedule can also run late.
 - The free AI services may use the text they receive, so don't enter private details.
 - It emails only addresses on an allowed list. WhatsApp and payments are not included.
 - Google doesn't publish its free limit for this model. The app uses a careful setting that can be lowered.

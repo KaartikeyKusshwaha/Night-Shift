@@ -7,7 +7,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { business } from '../src/pricelist.ts';
 
-export const metadata: Metadata = { title: { default: 'Night Shift', template: '%s · Night Shift' }, description: 'Five AI workers turn a customer enquiry into a checked quote. A person approves it before it is sent.' };
+export const metadata: Metadata = { title: { default: 'Night Shift', template: '%s · Night Shift' }, description: 'Four AI workers turn a customer enquiry into a checked quote. A person approves it before it is sent.' };
 export const viewport: Viewport = { themeColor: '#b9cdd0' };
 export default function Layout({ children }: { children: ReactNode }) {
   return <html lang="en"><body>

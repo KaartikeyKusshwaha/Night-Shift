@@ -22,7 +22,7 @@ p{margin:0 0 1rem}
 
 .light{fill:transparent;transition:fill .4s}.shade{fill:var(--wall-deep);stroke:var(--ink);stroke-width:3;stroke-linejoin:round;transition:fill .4s}.arm{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
 .on .light{fill:#ffe88f}.on .shade{fill:var(--lamp)}.on span{color:var(--ink);font-weight:650}
-.done .shade{fill:var(--paper)}.skipped{opacity:.65}
+.done .shade{fill:var(--paper)}.skipped svg{opacity:.55}
 .docket{background:var(--paper);padding:clamp(1.25rem,3vw,2rem);border-top:.6rem solid var(--ink);min-width:0}
 .narrow{max-width:28rem;margin-inline:auto}.narrow h1{font-size:2rem}
 .reading{max-width:46rem}.reading h2{margin:1.75rem 0 .4rem}.reading p,.reading ul{margin-bottom:0}.reading ul{padding-left:1.1rem}.reading li+li{margin-top:.4rem}
