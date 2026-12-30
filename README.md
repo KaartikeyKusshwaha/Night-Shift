@@ -74,7 +74,8 @@ The full answers are in `evals/results-run1.json` and `evals/results-run2.json`.
 - All 21 messages were confirmed. A wrong secret was refused.
 - With n8n's helper for code steps switched on, n8n ran out of memory at start. These workflows have no code steps, so it is switched off.
 - Waking up took about 3 minutes in this check. n8n answers "200 OK, starting up" before it is ready, so the app waits for its readiness address before handing over an email.
-- Memory is close to the limit (about 350 to 375 MB held by programs), so more workflows would need a bigger server.
+- Parts of n8n that these workflows don't use are switched off. In one run before and one after, memory held by programs went from 353–416 MB to 324–344 MB.
+- That is still close to the limit. The live n8n ran out of memory twice on 30 December 2026 while its editor was open. It restarted by itself after two to three minutes. Approved messages wait in the app until n8n is back, but the editor should be used in one tab only.
 
 ## Limits
 
