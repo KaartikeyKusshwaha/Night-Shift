@@ -49,23 +49,24 @@ Without `DATABASE_URL`, local work uses a small Postgres in `data/`.
 
 `npm run evals` runs 30 enquiries on the real models: plain English, Hinglish, Hindi, missing details, discount demands and attempts to trick the AI. It scores the quotes with and without the Critic, and gives the Critic up to 20 quotes with planted mistakes.
 
-### Results on the real models, 29 December 2026
+### Results on the real models
 
-| | Run 1 | Run 2 |
-|---|---|---|
-| Facts read correctly | 120 of 120 | 120 of 120 |
-| Asked a question only when needed | 24 of 30 | 30 of 30 |
-| Quotes fully correct, before the Critic | 30 of 30 | 29 of 30 |
-| Quotes fully correct, after the Critic | 30 of 30 | 29 of 30 |
-| Planted mistakes caught by the Critic | 19 of 20 | 20 of 20 |
-| Correct quotes sent back for no reason | 2 of 30 | 0 of 30 |
+| | Run 1, 29 Dec 2026 | Run 2, 29 Dec 2026 | Run 3, 30 Dec 2026 |
+|---|---|---|---|
+| Facts read correctly | 120 of 120 | 120 of 120 | 120 of 120 |
+| Asked a question only when needed | 24 of 30 | 30 of 30 | 30 of 30 |
+| Quotes fully correct, before the Critic | 30 of 30 | 29 of 30 | 30 of 30 |
+| Quotes fully correct, after the Critic | 30 of 30 | 29 of 30 | 30 of 30 |
+| Planted mistakes caught by the Critic | 19 of 20 | 20 of 20 | 20 of 20 |
+| Correct quotes sent back for no reason | 2 of 30 | 0 of 30 | 0 of 30 |
 
-- **Between the runs:** Reception stopped asking shops for a page count, the Critic got clearer counting rules, and Cloudflare was added.
-- **The failure in run 2:** Reception treated a request for a mobile app and a logo as "not an enquiry", so the logo was never quoted. That rule has been fixed and rechecked on that enquiry, but the full set has not been run again yet.
-- **Read these with care.** The same people wrote the instructions and the test enquiries, and the instructions were fixed using these same enquiries. The scores will be lower on messages from real customers.
+- **Between runs 1 and 2:** Reception stopped asking shops for a page count, the Critic got clearer counting rules, and Cloudflare was added.
+- **The failure in run 2:** Reception treated a request for a mobile app and a logo as "not an enquiry", so the logo was never quoted. That rule was fixed before run 3.
+- **Also before run 3:** the Estimator sometimes reported a deadline as "not on the price list", although its instructions forbid it. Code now removes those entries. Run 3 showed one more wording, "50% discount request", which was added afterwards.
+- **A perfect run 3 does not mean the crew is always right.** The same people wrote the instructions and the test enquiries, and the instructions were fixed using these same enquiries. The scores will be lower on messages from real customers.
 - **The Critic has not improved a real quote yet.** Its value so far shows only on planted mistakes.
 
-The full answers are in `evals/results-run1.json` and `evals/results-run2.json`.
+The full answers are in `evals/results-run1.json`, `evals/results-run2.json` and `evals/results-run3.json`.
 
 ### Does n8n fit on a free server?
 

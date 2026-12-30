@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 import { settingsFromEnv } from '../src/ai.ts';
+import { onlyTerms } from '../src/crew/estimator.ts';
 import { step, type Enquiry } from '../src/crew/run.ts';
 import { localPostgres, type Db } from '../src/db.ts';
 import { deliver, enqueue, n8nSender } from '../src/outbox.ts';
@@ -40,6 +41,10 @@ test('a critic that is never satisfied stops after two rounds and uses at most 9
   await work(db, tools, clock);
   const r = await row(id);
   assert.equal(r.status, 'ready'); assert.equal(r.state.rounds, 2); assert.match(r.state.flags.join(), /Not settled/); assert.ok(calls.length <= 8, String(calls.length));
+});
+test('a deadline or discount is not reported as missing from the price list', () => {
+  for (const text of ['deadline of one month', '5 day deadline', '3 day deadline.', 'Delivery within 2 weeks', 'ready in 5 days', '10% discount', '50% discount request.', 'ASAP']) assert.ok(onlyTerms(text), text);
+  for (const text of ['mobile app', 'food delivery app', 'delivery', '12 months of website care', 'free brand kit', 'discount code feature', 'countdown to the deadline', 'video in 5 days']) assert.ok(!onlyTerms(text), text);
 });
 test('an empty quote is checked by the critic before it reaches the owner', async () => {
   const empty = { items: [], notCovered: ['mobile app'] };

@@ -19,11 +19,16 @@ Rules:
 - notCovered: things they asked for that no item covers, in a few words each. Do not list discounts, deadlines or questions.
 - If problemsToFix is not empty, correct those problems in your new answer.`;
 
+// The rules above forbid these, but the model sometimes lists them anyway. An entry goes only if every word is about timing or a discount.
+const TERMS = /^(?:(?:an?|the|of|in|within|by|for|about|around|before|end|next|this|is|be|to|it|on|needed?|ready|done|delivery|delivered|completion|completed|turnaround|time|date|frame|one|two|three|four|five|six|seven|ten|\d+%?|percent|deadline|timeline|timeframe|urgent|urgently|asap|rush|days?|weeks?|months?|discount|off|request(?:ed)?)[\s:.,()-]*)+$/i;
+const SUBJECT = /\b(?:deadline|timeline|timeframe|turnaround|urgent|urgently|asap|rush|days?|weeks?|months?|discount)\b|%/i;
+export const onlyTerms = (text: string) => SUBJECT.test(text) && TERMS.test(text.trim());
+
 export async function estimator(job: Job, tools: Tools): Promise<Result> {
   const { state } = job;
   const input = { ...customerWords(job), facts: state.brief, website: state.site?.facts.map(f => f.fact), previousItems: state.problems.length ? state.picks : undefined, problemsToFix: state.problems };
   const { value } = await tools.ai.ask({ system, input: JSON.stringify(input), schema: answer, role: 'maker', lane: tools.lane });
-  const picks = value.items, notCovered = value.notCovered.map(n => short(n, 160)).slice(0, 8);
+  const picks = value.items, notCovered = value.notCovered.filter(n => !onlyTerms(n)).map(n => short(n, 160)).slice(0, 8);
   const next = { ...state, picks, notCovered, firstPicks: state.firstPicks ?? picks, quote: undefined };
   if (!picks.length) return { stage: 'critic', status: 'queued', state: next, said: [{ kind: 'done', text: 'Nothing on the price list seems to match. Asking the Critic to check.' }] };
   let text = 'Chose the items, but they break a price list rule.';
