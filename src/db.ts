@@ -1,3 +1,4 @@
+import { attachDatabasePool } from '@vercel/functions';
 import pg from 'pg';
 
 export type Row = Record<string, unknown>;
@@ -29,7 +30,9 @@ function withTables(raw: Db): Db {
 }
 
 export function postgres(connectionString: string): Db {
-  const pool = new pg.Pool({ connectionString, max: 5 });
+  const pool = new pg.Pool({ connectionString, max: 5, idleTimeoutMillis: 5_000 });
+  // Closes idle connections before Vercel pauses the app, so it never wakes up with dead ones.
+  attachDatabasePool(pool);
   pool.on('error', e => console.error('Database connection dropped:', e.message));
   return withTables({
     query: async <T extends Row>(text: string, params?: unknown[]) => (await pool.query(text, params)).rows as T[],

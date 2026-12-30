@@ -4,6 +4,7 @@ import { validSession } from '../../../src/auth.ts';
 import { body, reply, sameOrigin, server } from '../../../src/server.ts';
 import { approve, decideFollowUp, isId, officeView, Refused, reject, settleMessage } from '../../../src/service.ts';
 
+export const maxDuration = 300;
 const guard = async () => { if (!validSession((await cookies()).get('office')?.value)) throw new Refused('Please sign in.', 401); };
 const view = async () => {
   const { db, settings, config } = await server();
@@ -11,7 +12,7 @@ const view = async () => {
 };
 export type OfficeData = Awaited<ReturnType<typeof view>>;
 
-export const GET = () => reply(async () => { await guard(); return view(); });
+export const GET = () => reply(async () => { await guard(); (await server()).rescue(); return view(); });
 export const POST = (request: Request) => reply(async () => {
   await guard();
   if (!sameOrigin(request)) throw new Refused('Invalid origin.', 403);
@@ -22,6 +23,6 @@ export const POST = (request: Request) => reply(async () => {
   else if (action === 'nudge' || action === 'skip-nudge') await decideFollowUp(db, id, action === 'nudge', config, now);
   else if (action === 'resend' || action === 'delivered') await settleMessage(db, id, action, now);
   else throw new Refused('That action does not exist.');
-  void kick();
+  kick();
   return view();
 });

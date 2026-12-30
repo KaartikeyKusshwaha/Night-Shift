@@ -152,7 +152,7 @@ test('a crash after sending leaves the message unsure and never sends it again',
 });
 test('n8n answers are read carefully', async () => {
   const m = { kind: 'telegram' as const, text: 'hi' };
-  const n8n = (health: number, hook: () => Response) => n8nSender('https://n8n.example', 's', (async (u: URL) => String(u).endsWith('/healthz') ? new Response('ok') : String(u).endsWith('/healthz/readiness') ? new Response('', { status: health }) : hook()) as typeof fetch);
+  const n8n = (health: number, hook: () => Response) => n8nSender('https://n8n.example', 's', (async (u: URL) => String(u).endsWith('/healthz') ? new Response('ok') : String(u).endsWith('/healthz/readiness') ? new Response('', { status: health }) : hook()) as typeof fetch, 1);
   const outcome = async (h: number, r: () => Response) => (await n8n(h, r)('id1', m)).outcome;
   assert.equal(await outcome(502, () => { throw new Error('must not be called'); }), 'retry');
   assert.equal(await outcome(200, () => Response.json({ sent: true, id: 'id1' })), 'sent');
