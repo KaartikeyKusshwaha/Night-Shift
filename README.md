@@ -2,7 +2,7 @@
 
 A crew of AI workers that turns a customer's enquiry into a checked quote. A person approves it before anything is sent.
 
-> **Status:** built and tested on one computer. It is not deployed yet.
+**Try it:** https://night-shift-quotes.vercel.app
 
 **The problem:** a customer asks for a price at night, and a small business replies the next afternoon. Night Shift has the quote waiting in the morning.
 
@@ -31,7 +31,9 @@ If a service fails or its budget is used up, the next one steps in: Gemini, then
 
 `form or Telegram → Next.js app → crew → owner approves → outbox → n8n → Gmail`
 
-n8n is only the messenger. The app owns the data, so nothing is lost while n8n sleeps. The workflows are in `n8n/`. If a Telegram message arrives while the app is asleep, n8n keeps trying until it wakes. If that fails, the bot says so.
+n8n is only the messenger. The app owns the data, so nothing is lost while n8n sleeps. The workflows are in `n8n/`. If the app doesn't answer a Telegram message, n8n keeps trying. If that fails, the bot says so.
+
+The app runs on Vercel and n8n runs on Render, both on free plans. Vercel pauses the app after each request, so nothing depends on timers in memory. Each request finishes its own work within Vercel's five-minute limit. Work that is cut off stays in Postgres, and the next visit or scheduled run picks it up.
 
 ## Run it
 
@@ -81,7 +83,7 @@ The full answers are in `evals/results-run1.json`, `evals/results-run2.json` and
 ## Limits
 
 - Tin Lantern Studio, the business in this demo, is invented.
-- Free servers sleep, so the first visit can take about a minute. If it shows "502 Bad Gateway", refresh after a few seconds. The schedule can also run late.
+- n8n sleeps when it isn't used, and waking it has taken up to six minutes. An approved email waits until then. Opening the office starts waking it. The schedule can also run late.
 - The free AI services may use the text they receive, so don't enter private details.
 - It emails only addresses on an allowed list. WhatsApp and payments are not included.
 - Google doesn't publish its free limit for this model. The app uses a careful setting that can be lowered.

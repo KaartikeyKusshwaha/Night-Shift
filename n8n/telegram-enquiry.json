@@ -28,7 +28,7 @@
     },
     {
       "parameters": {
-        "url": "https://PUT_YOUR_APP_HERE.onrender.com/api/health",
+        "url": "https://PUT_YOUR_APP_HERE.vercel.app/api/health",
         "options": {
           "timeout": 60000
         }
@@ -94,7 +94,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://PUT_YOUR_APP_HERE.onrender.com/api/intake",
+        "url": "https://PUT_YOUR_APP_HERE.vercel.app/api/intake",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
@@ -150,7 +150,7 @@
         "resource": "message",
         "operation": "sendMessage",
         "chatId": "={{ $('Message to the bot').first().json.message.chat.id }}",
-        "text": "I could not confirm that the crew got this. Please check the office, and send it again if it is not there: https://PUT_YOUR_APP_HERE.onrender.com/office",
+        "text": "I could not confirm that the crew got this. Please check the office, and send it again if it is not there: https://PUT_YOUR_APP_HERE.vercel.app/office",
         "additionalFields": {
           "appendAttribution": false
         }

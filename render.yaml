@@ -1,27 +1,5 @@
-# Two free services. The database is on Neon, because Render's free database expires after 30 days.
+# n8n only. The app is on Vercel (vercel.json) and the database is on Neon.
 services:
-  - type: web
-    name: night-shift
-    runtime: node
-    plan: free
-    region: singapore
-    buildCommand: npm ci --include=dev && npm run build
-    startCommand: npm start
-    healthCheckPath: /api/health
-    envVars:
-      - { key: NODE_VERSION, value: "22" }
-      - { key: DATABASE_URL, sync: false }
-      - { key: GEMINI_API_KEY, sync: false }
-      - { key: GROQ_API_KEY, sync: false }
-      - { key: CLOUDFLARE_ACCOUNT_ID, sync: false }
-      - { key: CLOUDFLARE_API_TOKEN, sync: false }
-      - { key: OFFICE_PASSWORD, sync: false }
-      - { key: ALLOWED_EMAILS, sync: false }
-      - { key: N8N_URL, sync: false }
-      - { key: SESSION_SECRET, generateValue: true }
-      - { key: N8N_SECRET, generateValue: true }
-      - { key: TICK_SECRET, generateValue: true }
-
   - type: web
     name: night-shift-n8n
     runtime: image

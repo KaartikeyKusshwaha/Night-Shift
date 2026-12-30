@@ -7,7 +7,7 @@ import { readSite } from './fetch-site.ts';
 import { n8nSender } from './outbox.ts';
 import { Refused, type Config } from './service.ts';
 
-type Server = { db: Db; tools: Tools; settings: AiSettings; config: Config; kick: (began?: number) => void; rescue: () => void };
+type Server = { db: Db; tools: Tools; settings: AiSettings; config: Config; kick: (began?: number) => void; rescue: () => void; wakeN8n: () => void };
 const store = globalThis as typeof globalThis & { nightShift?: Promise<Server> };
 
 async function start(): Promise<Server> {
@@ -23,7 +23,14 @@ async function start(): Promise<Server> {
   // `after` keeps the server alive until the work is done, even though the visitor already has the reply.
   const kick = (began?: number) => after(() => work(began));
   const rescue = () => after(async () => { if (await stalled(db, !!process.env.N8N_URL).catch(() => false)) await work(); });
-  return { db, tools, settings, config, kick, rescue };
+  // A sleeping n8n can need several minutes, so it is woken when the owner arrives, not when they approve.
+  let woken = 0;
+  const wakeN8n = () => {
+    if (!process.env.N8N_URL || Date.now() - woken < 5 * 60_000) return;
+    woken = Date.now();
+    after(() => fetch(new URL('/healthz', process.env.N8N_URL), { signal: AbortSignal.timeout(10_000) }).catch(() => {}));
+  };
+  return { db, tools, settings, config, kick, rescue, wakeN8n };
 }
 export const server = () => (store.nightShift ??= start().catch(e => { store.nightShift = undefined; throw e; }));
 

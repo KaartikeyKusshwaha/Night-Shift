@@ -12,7 +12,7 @@ const view = async () => {
 };
 export type OfficeData = Awaited<ReturnType<typeof view>>;
 
-export const GET = () => reply(async () => { await guard(); (await server()).rescue(); return view(); });
+export const GET = () => reply(async () => { await guard(); const { rescue, wakeN8n } = await server(); wakeN8n(); rescue(); return view(); });
 export const POST = (request: Request) => reply(async () => {
   await guard();
   if (!sameOrigin(request)) throw new Refused('Invalid origin.', 403);
