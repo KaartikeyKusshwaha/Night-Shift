@@ -31,7 +31,7 @@ If a service fails or its budget is used up, the next one steps in: Gemini, then
 
 `form or Telegram → Next.js app → crew → owner approves → outbox → n8n → Gmail`
 
-n8n is only the messenger. The app owns the data, so nothing is lost while n8n sleeps. The workflows are in `n8n/`.
+n8n is only the messenger. The app owns the data, so nothing is lost while n8n sleeps. The workflows are in `n8n/`. If a Telegram message arrives while the app is asleep, n8n keeps trying until it wakes. If that fails, the bot says so.
 
 ## Run it
 

@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 8
     steps:
       - name: Wake the app and run the crew
-        env: { APP_URL: '${{ vars.APP_URL }}', TICK_SECRET: '${{ secrets.TICK_SECRET }}' }
+        env: { APP_URL: '${{ vars.APP_URL }}', TICK_SECRET: '${{ secrets.TICK_SECRET }}', WHEN: "${{ github.event_name == 'workflow_dispatch' && 'now' || 'morning' }}" }
         run: |
           curl --fail --silent --show-error --max-time 120 --retry 4 --retry-delay 20 --retry-all-errors "$APP_URL/api/health"
-          curl --fail --silent --show-error --max-time 180 -X POST -H "x-night-shift: $TICK_SECRET" "$APP_URL/api/tick"
+          curl --fail --silent --show-error --max-time 180 -X POST -H "x-night-shift: $TICK_SECRET" "$APP_URL/api/tick?summary=$WHEN"
