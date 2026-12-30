@@ -28,13 +28,78 @@
     },
     {
       "parameters": {
+        "url": "https://PUT_YOUR_APP_HERE.onrender.com/api/health",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "is-the-app-awake",
+      "name": "Is the app awake?",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "tries-left",
+              "leftValue": "={{ $runIndex }}",
+              "rightValue": 17,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "tries-left",
+      "name": "Tries left?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 10,
+        "unit": "seconds"
+      },
+      "id": "wait-10-seconds",
+      "name": "Wait 10 seconds",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        340
+      ],
+      "webhookId": "night-shift-wait"
+    },
+    {
+      "parameters": {
         "method": "POST",
         "url": "https://PUT_YOUR_APP_HERE.onrender.com/api/intake",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ name: $json.message.forward_sender_name || $json.message.from.first_name, message: $json.message.text }) }}",
+        "jsonBody": "={{ JSON.stringify({ name: $('Message to the bot').first().json.message.forward_sender_name || $('Message to the bot').first().json.message.from.first_name, message: $('Message to the bot').first().json.message.text }) }}",
         "options": {
           "timeout": 120000
         }
@@ -44,7 +109,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        220,
+        880,
         0
       ],
       "credentials": {
@@ -52,13 +117,14 @@
           "id": "",
           "name": "Night Shift secret"
         }
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
         "resource": "message",
         "operation": "sendMessage",
-        "chatId": "={{ $('Message to the bot').item.json.message.chat.id }}",
+        "chatId": "={{ $('Message to the bot').first().json.message.chat.id }}",
         "text": "=The crew has it: {{ $json.link }}",
         "additionalFields": {
           "appendAttribution": false
@@ -69,8 +135,33 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        440,
-        0
+        1100,
+        -100
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "",
+          "name": "Telegram bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Message to the bot').first().json.message.chat.id }}",
+        "text": "I could not confirm that the crew got this. Please check the office, and send it again if it is not there: https://PUT_YOUR_APP_HERE.onrender.com/office",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "say-it-failed",
+      "name": "Say it failed",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1100,
+        160
       ],
       "credentials": {
         "telegramApi": {
@@ -85,7 +176,54 @@
       "main": [
         [
           {
+            "node": "Is the app awake?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is the app awake?": {
+      "main": [
+        [
+          {
             "node": "Give it to the crew",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tries left?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tries left?": {
+      "main": [
+        [
+          {
+            "node": "Wait 10 seconds",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Say it failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 10 seconds": {
+      "main": [
+        [
+          {
+            "node": "Is the app awake?",
             "type": "main",
             "index": 0
           }
@@ -97,6 +235,13 @@
         [
           {
             "node": "Reply with the link",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Say it failed",
             "type": "main",
             "index": 0
           }
