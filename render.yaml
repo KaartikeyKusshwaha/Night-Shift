@@ -46,6 +46,8 @@ services:
       # Keeps n8n inside 512 MB.
       - { key: NODE_OPTIONS, value: --max-old-space-size=380 }
       # n8n's helper for code steps. We have none, so nothing is started for it.
+      # Parts of n8n that sending messages does not need. Each one takes memory.
+      - { key: N8N_DISABLED_MODULES, value: "agents,agent-evals,skills,knowledge,instance-ai,workflow-builder,insights,community-packages,mcp-discovery,mcp-registry,mcp-servers,breaking-changes,source-control,quick-connect,workflow-reviews,promotions,inbox" }
       - { key: N8N_RUNNERS_MODE, value: external }
       - { key: N8N_RUNNERS_AUTH_TOKEN, generateValue: true }
       - { key: EXECUTIONS_DATA_PRUNE, value: "true" }
